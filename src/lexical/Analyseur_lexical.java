@@ -28,7 +28,7 @@ public class Analyseur_lexical {
 
     // Sauter les espaces et tabulations
     public void sauterBlanc(){
-        while(i < code.length() && (code.charAt(i) == ' ' || code.charAt(i) == '\t' || code.charAt(i) == '\r')){
+        while(i < code.length() && (code.charAt(i) == ' ' || code.charAt(i) == '\t' || code.charAt(i) == '\r'||code.charAt(i) == '\n')){
             i = i + 1;
         }
     }
@@ -199,6 +199,8 @@ public class Analyseur_lexical {
         System.err.println("Erreur lexicale : chaîne non terminée à la position " + i);
     }
 }
+            
+            
             // Symboles simples et opérateurs
             else {
                 mot = mot + c;
@@ -283,9 +285,18 @@ public class Analyseur_lexical {
                         if(i < code.length() && code.charAt(i) == '|'){ mot = mot + code.charAt(i); i = i + 1;
                         tokens.add(new TOKEN(mot, TOKEN.TYPETOKEN.OR)); }
                         break;
+                        
+                         default:
+                    // Erreur caractère inattendu (non reconnu)
+                    erreurs.add("Erreur lexicale : caractère inattendu '" + c + "' à la position " + i);
                 }
             }
         }
+         if (!erreurs.isEmpty()) {
+        for (String erreur : erreurs) {
+            System.out.println(erreur);
+        }
+    }
         
         return tokens;
     }
