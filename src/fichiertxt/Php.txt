@@ -1,0 +1,35 @@
+<?php
+
+// Déclaration d’une classe
+class Personne {
+
+    // Déclaration d’une méthode
+    function verifierCategorie($age) {
+
+        // Comparaison + opérateur ternaire imbriqué
+        $categorie = ($age < 0) ? "Age invalide" :
+                     ($age < 12) ? "Enfant" :
+                     ($age < 18) ? "Adolescent" : "Adulte";
+
+        return $categorie;
+    }
+}
+// Boucle while pour vérifier chaque âge
+while ($i < count($ages)) {
+    $age = $ages[$i];}
+foreach (){}
+
+
+// Instanciation et test
+$age = 15;
+
+// Expression + affectation
+$resultat = ($age >= 18) ? "Majeur" : "Mineur";
+
+// Echo d’une chaîne
+echo "Resultat : ";
+
+// Echo du ternaire + appel de méthode
+echo ($age > 0) ? $resultat : "Age incorrect";
+
+?>
