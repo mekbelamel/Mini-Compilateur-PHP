@@ -4,10 +4,12 @@ import java.util.ArrayList;
 import syntaxique.*;
 
 public class Analyseur_lexical {
+    
 
     int i = 0;
     String code;
     String mot;
+    private List<String> erreurs = new ArrayList<>();
 
     public Analyseur_lexical(String code){
         this.code = code;
@@ -32,17 +34,35 @@ public class Analyseur_lexical {
     }
 
     // Ignorer les commentaires
-    public void ignorerCommentaire(){
-        if (i + 1 < code.length() && code.charAt(i) == '/' && code.charAt(i+1) == '/') {
-            i = i + 2;
-            while(i < code.length() && code.charAt(i) != '\n') i = i + 1;
-            if(i < code.length()) i = i + 1;
-        } else if (i + 1 < code.length() && code.charAt(i) == '/' && code.charAt(i+1) == '*') {
-            i = i + 2;
-            while(i + 1 < code.length() && !(code.charAt(i) == '*' && code.charAt(i+1) == '/')) i = i + 1;
-            i = i + 2;
+   public void ignorerCommentaire(){
+    if (i + 1 < code.length() && code.charAt(i) == '/' && code.charAt(i+1) == '/') {
+        // Commentaire sur une ligne
+        i = i + 2; // On saute les deux premiers caractères "//"
+        while(i < code.length() && code.charAt(i) != '\n') {
+            i = i + 1; // On saute les caractères jusqu'à la fin de la ligne
+        }
+        if (i < code.length()) {
+            i = i + 1; // On saute le '\n' pour commencer la ligne suivante
+        }
+    } else if (i + 1 < code.length() && code.charAt(i) == '/' && code.charAt(i+1) == '*') {
+        // Commentaire multi-lignes
+        i = i + 2; 
+        boolean commentaireTermine = false;
+        while (i + 1 < code.length() && !(code.charAt(i) == '*' && code.charAt(i+1) == '/')) {
+            i = i + 1; 
+        }
+        
+        if (i + 1 < code.length() && code.charAt(i) == '*' && code.charAt(i+1) == '/') {
+            i = i + 2; 
+            commentaireTermine = true;
+        }
+        
+        if (!commentaireTermine) {
+            // Ajouter l'erreur à la liste d'erreurs
+            erreurs.add("Erreur lexicale : Commentaire multi-lignes non terminé à la position " + i);
         }
     }
+}
 
     // Lire un mot (lettres ou chiffres)
     public String lireMot(){
@@ -266,6 +286,7 @@ public class Analyseur_lexical {
                 }
             }
         }
+        
         return tokens;
     }
 }

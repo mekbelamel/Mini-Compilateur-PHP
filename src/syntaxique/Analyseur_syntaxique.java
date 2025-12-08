@@ -77,7 +77,7 @@ public class Analyseur_syntaxique {
         } else if (t.token == TOKEN.TYPETOKEN.WHILE || t.token == TOKEN.TYPETOKEN.FOR|| t.token == TOKEN.TYPETOKEN.ELSE|| t.token == TOKEN.TYPETOKEN.ELSEIF
                 || t.token == TOKEN.TYPETOKEN.FOREACH|| t.token == TOKEN.TYPETOKEN.SWITCH|| t.token == TOKEN.TYPETOKEN.CASE||
                 t.token == TOKEN.TYPETOKEN.DO) {
-            // Ajouter skipBlock pour ignorer les boucles "while" et "for"
+            // Ajouter skipBlock pour ignorer les boucles "while" et "for" etc
             skipBlock();
         } else {
             erreur("Instruction inattendue : " + t.lexeme);
